@@ -4,6 +4,7 @@ import ServicesOverview from './ServicesOverview';
 import WhyChooseShifam from './WhyChooseShifam';
 import CTABanner from './CTABanner';
 import TheFacility from '../../components/TheFacility';
+import { TestimonialsSectionDemo } from '../../components/ui/demo';
 import MainLayout from '../../components/MainLayout';
 
 const Home = () => {
@@ -13,6 +14,7 @@ const Home = () => {
       <ServicesOverview />
       <WhyChooseShifam />
       <TheFacility />
+      <TestimonialsSectionDemo />
       <CTABanner />
     </MainLayout>
   );
