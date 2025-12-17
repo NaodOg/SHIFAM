@@ -76,8 +76,22 @@ const Carousel = memo(
     cards: string[]
     isCarouselActive: boolean
   }) => {
+    const [cylinderWidth, setCylinderWidth] = useState(800); // Default value
     const isScreenSizeSm = useMediaQuery("(max-width: 640px)")
-    const cylinderWidth = isScreenSizeSm ? 1100 : 1700;  // Fixed sizes as requested
+
+    // Update cylinder width based on window size after component mounts
+    useEffect(() => {
+      if (typeof window !== 'undefined') {
+        const updateCylinderWidth = () => {
+          const width = isScreenSizeSm ? Math.min(800, window.innerWidth * 0.9) : Math.min(1200, window.innerWidth * 0.9);
+          setCylinderWidth(width);
+        };
+
+        updateCylinderWidth();
+        window.addEventListener('resize', updateCylinderWidth);
+        return () => window.removeEventListener('resize', updateCylinderWidth);
+      }
+    }, [isScreenSizeSm]);
 
     const faceCount = cards.length;
     const faceWidth = cylinderWidth / faceCount;
@@ -192,7 +206,11 @@ function ThreeDPhotoCarousel() {
   }
 
   return (
-    <motion.div layout className="relative w-full overflow-hidden" style={{ overflowX: 'hidden' }}>
+    <motion.div
+      layout
+      className="relative w-full overflow-hidden max-w-full"
+      style={{ overflowX: 'hidden' }}
+    >
       <AnimatePresence mode="sync">
         {activeImg && (
           <motion.div
@@ -224,7 +242,10 @@ function ThreeDPhotoCarousel() {
           </motion.div>
         )}
       </AnimatePresence>
-      <div className="relative h-[400px] w-full overflow-hidden" style={{ overflowX: 'hidden' }}>
+      <div
+        className="relative h-[400px] w-full overflow-hidden max-w-full"
+        style={{ overflowX: 'hidden' }}
+      >
         <Carousel
           handleClick={handleClick}
           controls={controls}

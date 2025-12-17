@@ -1,35 +1,35 @@
-import { cn } from "../../lib/utils";
-import { Avatar, AvatarImage } from "./avatar";
+import { cn } from "../../lib/utils"
+import { Avatar, AvatarImage } from "./avatar"
 
 export interface TestimonialAuthor {
-  name: string;
-  handle: string;
-  avatar: string;
+  name: string
+  handle: string
+  avatar: string
 }
 
 export interface TestimonialCardProps {
-  author: TestimonialAuthor;
-  text: string;
-  href?: string;
-  className?: string;
+  author: TestimonialAuthor
+  text: string
+  href?: string
+  className?: string
 }
 
-export function TestimonialCard({ 
+export function TestimonialCard({
   author,
   text,
   href,
   className
 }: TestimonialCardProps) {
-  const Card = href ? 'a' : 'div';
-  
+  const Card = href ? 'a' : 'div'
+
   return (
     <Card
       {...(href ? { href } : {})}
       className={cn(
-        "flex flex-col rounded-lg border-t",
-        "bg-gradient-to-b from-gray-900/50 to-gray-800/10", // Changed to match the dark theme
+        "flex flex-col rounded-lg border-t border-gray-700",
+        "bg-gradient-to-b from-gray-900/50 to-gray-900/10",
         "p-4 text-start sm:p-6",
-        "hover:from-gray-900/60 hover:to-gray-800/20",
+        "hover:from-gray-800/60 hover:to-gray-800/20",
         "max-w-[320px] sm:max-w-[320px]",
         "transition-colors duration-300",
         className
@@ -52,5 +52,5 @@ export function TestimonialCard({
         {text}
       </p>
     </Card>
-  );
+  )
 }

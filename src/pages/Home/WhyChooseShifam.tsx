@@ -18,8 +18,8 @@ const WhyChooseShifam = () => {
   ];
 
   return (
-    <section className="py-16 sm:py-20 bg-black">
-      <div className="container mx-auto px-4 sm:px-6 md:px-8">
+    <section className="py-16 sm:py-20 bg-black overflow-x-hidden">
+      <div className="container mx-auto px-4 sm:px-6 md:px-8 overflow-x-hidden">
         <div className="flex flex-col items-center gap-10 sm:gap-12 md:items-start md:flex-row">
           {/* Image Placeholder */}
           <motion.div
@@ -29,11 +29,11 @@ const WhyChooseShifam = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >
-            <div className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl flex items-center justify-center aspect-video sm:aspect-auto sm:h-80 overflow-hidden">
+            <div className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl flex items-center justify-center aspect-video sm:aspect-auto sm:h-80 overflow-hidden max-w-full">
               <img
                 src="/images/image6.jpg"
                 alt="Spa & Gym Environment"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover max-w-full"
               />
             </div>
           </motion.div>
